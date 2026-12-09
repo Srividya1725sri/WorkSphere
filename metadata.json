@@ -1,0 +1,6 @@
+{
+  "name": "WorkSphere",
+  "description": "Enterprise Employee Management Dashboard UI built strictly with semantic HTML5 and CSS3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

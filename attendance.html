@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance — WorkSphere</title>
+    <meta
+      name="description"
+      content="WorkSphere Attendance Dashboard featuring daily KPIs, a CSS Grid monthly calendar, and check-in/check-out records."
+    />
+    <meta property="og:title" content="Attendance — WorkSphere" />
+    <meta
+      property="og:description"
+      content="WorkSphere Attendance Dashboard featuring daily KPIs, a CSS Grid monthly calendar, and check-in/check-out records."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Toggle sidebar navigation"
+      />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <circle cx="17.5" cy="17.5" r="3.5" />
+              </svg>
+            </span>
+            <span>WorkSphere</span>
+          </a>
+          <label for="nav-toggle" class="sidebar-close" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </label>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="nav-group-label">Workspace</span>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="employees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Employees</span>
+          </a>
+          <a href="departments.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <path d="M9 22v-4h6v4" />
+              <path d="M8 6h.01" /><path d="M16 6h.01" /><path d="M12 6h.01" />
+              <path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M16 10h.01" />
+              <path d="M16 14h.01" /><path d="M8 10h.01" /><path d="M8 14h.01" />
+            </svg>
+            <span>Departments</span>
+          </a>
+
+          <span class="nav-group-label">Operations</span>
+          <a href="attendance.html" class="nav-link is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+            <span>Attendance</span>
+          </a>
+          <a href="leave.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4" /><path d="M16 2v4" />
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M3 10h18" /><path d="M8 14h8" /><path d="M8 18h5" />
+            </svg>
+            <span>Leave Management</span>
+          </a>
+          <a href="payroll.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+              <path d="M6 15h4" />
+            </svg>
+            <span>Payroll</span>
+          </a>
+
+          <span class="nav-group-label">Administration</span>
+          <a href="settings.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="settings.html" class="admin-card">
+            <span class="avatar">
+              <img src="assets/images/admin-ananya.jpg" alt="Ananya Deshmukh" referrerpolicy="no-referrer" />
+            </span>
+            <span class="admin-meta">
+              <span class="admin-name">Ananya Deshmukh</span>
+              <span class="admin-role">VP, Human Resources</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <label for="nav-toggle" class="menu-toggle" aria-label="Open navigation menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </label>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Overview</a>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Attendance</span>
+            </nav>
+          </div>
+          <div class="topbar-actions">
+            <a href="leave.html" class="btn btn-primary">Leave Queue</a>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Attendance Dashboard</h1>
+              <p class="page-subtitle">
+                Latest workday snapshot: Friday, 4 December 2026 · Shift: 09:30 AM – 06:30 PM IST
+              </p>
+            </div>
+            <div class="page-meta-line">
+              <span>Standard Grace: 15 min</span>
+              <span aria-hidden="true">·</span>
+              <span>Static Demonstration Data</span>
+            </div>
+          </div>
+
+          <!-- Summary Metrics (218 + 9 + 9 + 12 = 248) -->
+          <section class="kpi-grid" aria-label="Attendance summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Present</span>
+              <span class="kpi-value">218</span>
+              <span class="kpi-foot"><span class="kpi-trend-up">87.9%</span> checked in on time</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Absent Employees</span>
+              <span class="kpi-value">9</span>
+              <span class="kpi-foot"><span class="kpi-trend-down">3.6%</span> unscheduled absence</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Late Arrivals</span>
+              <span class="kpi-value">9</span>
+              <span class="kpi-foot"><span class="kpi-trend-warn">3.6%</span> after 09:45 AM IST</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Employees on Leave</span>
+              <span class="kpi-value">12</span>
+              <span class="kpi-foot">4.8% pre-approved leave</span>
+            </article>
+          </section>
+
+          <!-- Monthly Attendance Calendar (CSS Grid) -->
+          <section class="card" style="margin-bottom: 1.5rem;" aria-label="December 2026 attendance calendar">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">December 2026 — Monthly Attendance Calendar</h2>
+                <p class="card-subtitle">Built with CSS Grid · Daily presence rates across all 248 employees</p>
+              </div>
+              <div class="page-meta-line">
+                <span class="cal-stat--high">● ≥ 90% Present</span>
+                <span aria-hidden="true">·</span>
+                <span class="cal-stat--mid">● &lt; 90% Present</span>
+                <span aria-hidden="true">·</span>
+                <span class="cal-stat--holiday">● Public Holiday</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="calendar-grid" style="min-width: 600px;">
+                <div class="cal-weekday">Sun</div>
+                <div class="cal-weekday">Mon</div>
+                <div class="cal-weekday">Tue</div>
+                <div class="cal-weekday">Wed</div>
+                <div class="cal-weekday">Thu</div>
+                <div class="cal-weekday">Fri</div>
+                <div class="cal-weekday">Sat</div>
+
+                <!-- Week 1 (Nov 29 – Dec 5, 2026) -->
+                <div class="cal-cell cal-cell--muted"><span class="cal-day-num">29</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+                <div class="cal-cell cal-cell--muted"><span class="cal-day-num">30</span><span class="cal-stat cal-stat--off">229 / 248</span></div>
+                <div class="cal-cell"><span class="cal-day-num">01</span><span class="cal-stat cal-stat--high">231 present (93%)</span></div>
+                <div class="cal-cell"><span class="cal-day-num">02</span><span class="cal-stat cal-stat--high">228 present (92%)</span></div>
+                <div class="cal-cell"><span class="cal-day-num">03</span><span class="cal-stat cal-stat--high">226 present (91%)</span></div>
+                <div class="cal-cell"><span class="cal-day-num">04</span><span class="cal-stat cal-stat--mid">218 present (88%)</span></div>
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">05</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+
+                <!-- Week 2 (Dec 6 – Dec 12) -->
+                <div class="cal-cell cal-cell--today"><span class="cal-day-num">06</span><span class="cal-stat cal-stat--holiday">Today · Sun</span></div>
+                <div class="cal-cell"><span class="cal-day-num">07</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">08</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">09</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">10</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">11</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">12</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+
+                <!-- Week 3 (Dec 13 – Dec 19) -->
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">13</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+                <div class="cal-cell"><span class="cal-day-num">14</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">15</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">16</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">17</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">18</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">19</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+
+                <!-- Week 4 (Dec 20 – Dec 26) -->
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">20</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+                <div class="cal-cell"><span class="cal-day-num">21</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">22</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">23</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">24</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">25</span><span class="cal-stat cal-stat--holiday">Christmas</span></div>
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">26</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+
+                <!-- Week 5 (Dec 27 – Jan 2) -->
+                <div class="cal-cell cal-cell--weekend"><span class="cal-day-num">27</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+                <div class="cal-cell"><span class="cal-day-num">28</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">29</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">30</span><span class="cal-stat cal-stat--off">Scheduled</span></div>
+                <div class="cal-cell"><span class="cal-day-num">31</span><span class="cal-stat cal-stat--off">Half Day</span></div>
+                <div class="cal-cell cal-cell--muted"><span class="cal-day-num">01</span><span class="cal-stat cal-stat--holiday">New Year</span></div>
+                <div class="cal-cell cal-cell--muted"><span class="cal-day-num">02</span><span class="cal-stat cal-stat--off">Weekend</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Daily Attendance Records Table -->
+          <section class="card" aria-label="Daily attendance log">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daily Attendance Records — 04 Dec 2026</h2>
+                <p class="card-subtitle">Sample check-in and check-out logs (static demo data; biometric syncing requires a backend)</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Employee</th>
+                    <th scope="col">Employee ID</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Check-In</th>
+                    <th scope="col">Check-Out</th>
+                    <th scope="col" class="text-right">Working Hours</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/priya-sharma.jpg" alt="Priya Sharma" referrerpolicy="no-referrer" />
+                        </span>
+                        <span class="person-name">Priya Sharma</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-001</td>
+                    <td>Information Technology</td>
+                    <td class="mono nowrap">09:12 AM</td>
+                    <td class="mono nowrap">06:28 PM</td>
+                    <td class="mono text-right">9h 16m</td>
+                    <td><span class="status status--present">Present</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/arjun-mehta.jpg" alt="Arjun Mehta" referrerpolicy="no-referrer" />
+                        </span>
+                        <span class="person-name">Arjun Mehta</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-014</td>
+                    <td>Research &amp; Development</td>
+                    <td class="mono nowrap">09:26 AM</td>
+                    <td class="mono nowrap">06:40 PM</td>
+                    <td class="mono text-right">9h 14m</td>
+                    <td><span class="status status--present">Present</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/kavita-nair.jpg" alt="Kavita Nair" referrerpolicy="no-referrer" />
+                        </span>
+                        <span class="person-name">Kavita Nair</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-022</td>
+                    <td>Finance</td>
+                    <td class="mono nowrap">09:05 AM</td>
+                    <td class="mono nowrap">06:15 PM</td>
+                    <td class="mono text-right">9h 10m</td>
+                    <td><span class="status status--present">Present</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/rohan-kulkarni.jpg" alt="Rohan Kulkarni" referrerpolicy="no-referrer" />
+                        </span>
+                        <span class="person-name">Rohan Kulkarni</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-039</td>
+                    <td>Information Technology</td>
+                    <td class="mono text-muted">—</td>
+                    <td class="mono text-muted">—</td>
+                    <td class="mono text-right text-muted">0h 00m</td>
+                    <td><span class="status status--leave">On Leave</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/sneha-iyer.jpg" alt="Sneha Iyer" referrerpolicy="no-referrer" />
+                        </span>
+                        <span class="person-name">Sneha Iyer</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-041</td>
+                    <td>Human Resources</td>
+                    <td class="mono nowrap">10:04 AM</td>
+                    <td class="mono nowrap">06:52 PM</td>
+                    <td class="mono text-right">8h 48m</td>
+                    <td><span class="status status--late">Late Arrival</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--navy">NJ</span>
+                        <span class="person-name">Nikhil Joshi</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-048</td>
+                    <td>Sales</td>
+                    <td class="mono nowrap">09:18 AM</td>
+                    <td class="mono nowrap">01:45 PM</td>
+                    <td class="mono text-right">4h 27m</td>
+                    <td><span class="status status--halfday">Half Day</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--blue">AG</span>
+                        <span class="person-name">Aditi Gupta</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-082</td>
+                    <td>Marketing</td>
+                    <td class="mono nowrap">10:19 AM</td>
+                    <td class="mono nowrap">07:05 PM</td>
+                    <td class="mono text-right">8h 46m</td>
+                    <td><span class="status status--late">Late Arrival</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--indigo">VR</span>
+                        <span class="person-name">Vikram Rao</span>
+                      </div>
+                    </td>
+                    <td class="mono nowrap">EMP-2026-074</td>
+                    <td>Finance</td>
+                    <td class="mono text-muted">—</td>
+                    <td class="mono text-muted">—</td>
+                    <td class="mono text-right text-muted">0h 00m</td>
+                    <td><span class="status status--absent">Absent</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>© 2026 WorkSphere Technologies Pvt. Ltd. · Pure HTML5 &amp; CSS3 UI</span>
+          <nav class="footer-links" aria-label="Footer links">
+            <a href="index.html">Overview</a>
+            <a href="employees.html">Directory</a>
+            <a href="leave.html">Leave</a>
+            <a href="settings.html">Settings</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

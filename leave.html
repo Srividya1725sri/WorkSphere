@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave Management — WorkSphere</title>
+    <meta
+      name="description"
+      content="Review static leave requests, employee leave balances, and a native HTML5 validated leave application form."
+    />
+    <meta property="og:title" content="Leave Management — WorkSphere" />
+    <meta
+      property="og:description"
+      content="Review static leave requests, employee leave balances, and a native HTML5 validated leave application form."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Toggle sidebar navigation"
+      />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <circle cx="17.5" cy="17.5" r="3.5" />
+              </svg>
+            </span>
+            <span>WorkSphere</span>
+          </a>
+          <label for="nav-toggle" class="sidebar-close" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </label>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="nav-group-label">Workspace</span>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="employees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Employees</span>
+          </a>
+          <a href="departments.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <path d="M9 22v-4h6v4" />
+              <path d="M8 6h.01" /><path d="M16 6h.01" /><path d="M12 6h.01" />
+              <path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M16 10h.01" />
+              <path d="M16 14h.01" /><path d="M8 10h.01" /><path d="M8 14h.01" />
+            </svg>
+            <span>Departments</span>
+          </a>
+
+          <span class="nav-group-label">Operations</span>
+          <a href="attendance.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+            <span>Attendance</span>
+          </a>
+          <a href="leave.html" class="nav-link is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4" /><path d="M16 2v4" />
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M3 10h18" /><path d="M8 14h8" /><path d="M8 18h5" />
+            </svg>
+            <span>Leave Management</span>
+          </a>
+          <a href="payroll.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+              <path d="M6 15h4" />
+            </svg>
+            <span>Payroll</span>
+          </a>
+
+          <span class="nav-group-label">Administration</span>
+          <a href="settings.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="settings.html" class="admin-card">
+            <span class="avatar">
+              <img src="assets/images/admin-ananya.jpg" alt="Ananya Deshmukh" referrerpolicy="no-referrer" />
+            </span>
+            <span class="admin-meta">
+              <span class="admin-name">Ananya Deshmukh</span>
+              <span class="admin-role">VP, Human Resources</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <label for="nav-toggle" class="menu-toggle" aria-label="Open navigation menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </label>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Overview</a>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Leave Management</span>
+            </nav>
+          </div>
+          <div class="topbar-actions">
+            <a href="attendance.html" class="btn btn-secondary">Attendance Log</a>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Leave Management</h1>
+              <p class="page-subtitle">
+                Time-off requests, annual balances, and leave application form · Q4 2026
+              </p>
+            </div>
+            <div class="page-meta-line">
+              <span>Policy Year: Jan – Dec 2026</span>
+              <span aria-hidden="true">·</span>
+              <span>Static Demonstration Data</span>
+            </div>
+          </div>
+
+          <!-- Leave Summary KPIs -->
+          <section class="kpi-grid" aria-label="Leave summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Pending Requests</span>
+              <span class="kpi-value">6</span>
+              <span class="kpi-foot"><span class="kpi-trend-warn">Awaiting review</span> by managers</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Approved Requests</span>
+              <span class="kpi-value">18</span>
+              <span class="kpi-foot"><span class="kpi-trend-up">This month</span> · 12 active today</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Rejected Requests</span>
+              <span class="kpi-value">3</span>
+              <span class="kpi-foot"><span class="kpi-trend-down">Declined</span> due to overlap</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Avg. Leave Balance</span>
+              <span class="kpi-value">11.4</span>
+              <span class="kpi-foot">days remaining per employee</span>
+            </article>
+          </section>
+
+          <!-- Pure-CSS Tabs -->
+          <section class="css-tabs" aria-label="Leave management sections">
+            <input type="radio" name="leave-tab" id="tab-1" class="tab-radio" checked />
+            <input type="radio" name="leave-tab" id="tab-2" class="tab-radio" />
+            <input type="radio" name="leave-tab" id="tab-3" class="tab-radio" />
+
+            <div class="tab-bar" role="tablist" aria-label="Leave views">
+              <label for="tab-1" class="tab-label" role="tab">Leave Requests (8)</label>
+              <label for="tab-2" class="tab-label" role="tab">Employee Leave Balances</label>
+              <label for="tab-3" class="tab-label" role="tab">Apply for Leave</label>
+            </div>
+
+            <!-- Tab 1: Leave Requests Table -->
+            <div class="tab-panel tab-panel--1" role="tabpanel">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Leave Request Queue</h2>
+                    <p class="card-subtitle">Static demonstration records showing Pending, Approved, and Rejected statuses</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Employee</th>
+                        <th scope="col">Leave Type</th>
+                        <th scope="col">Dates</th>
+                        <th scope="col" class="text-right">Days</th>
+                        <th scope="col">Reason</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm">
+                              <img src="assets/images/arjun-mehta.jpg" alt="Arjun Mehta" referrerpolicy="no-referrer" />
+                            </span>
+                            <div>
+                              <span class="person-name">Arjun Mehta</span>
+                              <span class="person-sub">Research &amp; Development</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Earned Leave</td>
+                        <td class="mono nowrap">21 Dec – 24 Dec 2026</td>
+                        <td class="mono text-right">4.0</td>
+                        <td>Family year-end travel</td>
+                        <td><span class="status status--pending">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm avatar--blue">AG</span>
+                            <div>
+                              <span class="person-name">Aditi Gupta</span>
+                              <span class="person-sub">Marketing</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Casual Leave</td>
+                        <td class="mono nowrap">14 Dec – 15 Dec 2026</td>
+                        <td class="mono text-right">2.0</td>
+                        <td>Personal administrative work</td>
+                        <td><span class="status status--pending">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm avatar--indigo">VR</span>
+                            <div>
+                              <span class="person-name">Vikram Rao</span>
+                              <span class="person-sub">Finance</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Sick Leave</td>
+                        <td class="mono nowrap">07 Dec 2026</td>
+                        <td class="mono text-right">1.0</td>
+                        <td>Medical consultation follow-up</td>
+                        <td><span class="status status--pending">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm">
+                              <img src="assets/images/rohan-kulkarni.jpg" alt="Rohan Kulkarni" referrerpolicy="no-referrer" />
+                            </span>
+                            <div>
+                              <span class="person-name">Rohan Kulkarni</span>
+                              <span class="person-sub">Information Technology</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Earned Leave</td>
+                        <td class="mono nowrap">03 Dec – 08 Dec 2026</td>
+                        <td class="mono text-right">4.0</td>
+                        <td>Sister’s wedding ceremony</td>
+                        <td><span class="status status--approved">Approved</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm avatar--plum">MK</span>
+                            <div>
+                              <span class="person-name">Meera Krishnan</span>
+                              <span class="person-sub">Operations</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Earned Leave</td>
+                        <td class="mono nowrap">02 Dec – 04 Dec 2026</td>
+                        <td class="mono text-right">3.0</td>
+                        <td>Planned home relocation</td>
+                        <td><span class="status status--approved">Approved</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm">
+                              <img src="assets/images/priya-sharma.jpg" alt="Priya Sharma" referrerpolicy="no-referrer" />
+                            </span>
+                            <div>
+                              <span class="person-name">Priya Sharma</span>
+                              <span class="person-sub">Information Technology</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Casual Leave</td>
+                        <td class="mono nowrap">19 Nov 2026</td>
+                        <td class="mono text-right">1.0</td>
+                        <td>Family appointment</td>
+                        <td><span class="status status--approved">Approved</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm avatar--navy">NJ</span>
+                            <div>
+                              <span class="person-name">Nikhil Joshi</span>
+                              <span class="person-sub">Sales</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Earned Leave</td>
+                        <td class="mono nowrap">28 Dec – 31 Dec 2026</td>
+                        <td class="mono text-right">4.0</td>
+                        <td>Overlaps with Q4 closing sprint</td>
+                        <td><span class="status status--rejected">Rejected</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="person-cell">
+                            <span class="avatar avatar-sm">
+                              <img src="assets/images/sneha-iyer.jpg" alt="Sneha Iyer" referrerpolicy="no-referrer" />
+                            </span>
+                            <div>
+                              <span class="person-name">Sneha Iyer</span>
+                              <span class="person-sub">Human Resources</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Casual Leave</td>
+                        <td class="mono nowrap">10 Nov – 12 Nov 2026</td>
+                        <td class="mono text-right">3.0</td>
+                        <td>Annual recruitment drive overlap</td>
+                        <td><span class="status status--rejected">Rejected</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer">
+                  <span>All leave statuses are static demonstration data. Approving or rejecting requests requires a backend workflow.</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Tab 2: Employee Leave Balances -->
+            <div class="tab-panel tab-panel--2" role="tabpanel">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Employee Leave Balance Summary (CY 2026)</h2>
+                    <p class="card-subtitle">Annual quota: 12 Earned · 6 Casual · 4 Sick (22 total days)</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Employee</th>
+                        <th scope="col">Department</th>
+                        <th scope="col" class="text-right">Earned Left</th>
+                        <th scope="col" class="text-right">Casual Left</th>
+                        <th scope="col" class="text-right">Sick Left</th>
+                        <th scope="col" class="text-right">Total Remaining</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Priya Sharma</strong></td>
+                        <td>Information Technology</td>
+                        <td class="mono text-right">8.0</td>
+                        <td class="mono text-right">3.5</td>
+                        <td class="mono text-right">3.0</td>
+                        <td class="mono text-right"><strong>14.5 days</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Arjun Mehta</strong></td>
+                        <td>Research &amp; Development</td>
+                        <td class="mono text-right">7.0</td>
+                        <td class="mono text-right">2.0</td>
+                        <td class="mono text-right">4.0</td>
+                        <td class="mono text-right"><strong>13.0 days</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Kavita Nair</strong></td>
+                        <td>Finance</td>
+                        <td class="mono text-right">10.0</td>
+                        <td class="mono text-right">4.0</td>
+                        <td class="mono text-right">3.0</td>
+                        <td class="mono text-right"><strong>17.0 days</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Rohan Kulkarni</strong></td>
+                        <td>Information Technology</td>
+                        <td class="mono text-right">3.0</td>
+                        <td class="mono text-right">1.0</td>
+                        <td class="mono text-right">2.0</td>
+                        <td class="mono text-right"><strong>6.0 days</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Sneha Iyer</strong></td>
+                        <td>Human Resources</td>
+                        <td class="mono text-right">6.0</td>
+                        <td class="mono text-right">3.0</td>
+                        <td class="mono text-right">2.5</td>
+                        <td class="mono text-right"><strong>11.5 days</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Meera Krishnan</strong></td>
+                        <td>Operations</td>
+                        <td class="mono text-right">5.0</td>
+                        <td class="mono text-right">1.5</td>
+                        <td class="mono text-right">1.0</td>
+                        <td class="mono text-right"><strong>7.5 days</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <!-- Tab 3: Apply for Leave Form -->
+            <div class="tab-panel tab-panel--3" role="tabpanel">
+              <div class="demo-notice" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <p>
+                  <strong>Static Form Preview:</strong> Native HTML5 validation checks required
+                  fields and formats, but submitting a leave application requires a backend API or
+                  JavaScript and will not modify the table above.
+                </p>
+              </div>
+
+              <form class="card" action="#leave-form-footer" method="get">
+                <fieldset class="form-section">
+                  <legend>Leave Application Form</legend>
+                  <p class="form-section-desc">Enter your leave dates and reason for manager review.</p>
+
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="leave-emp-id">
+                        Employee ID <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        class="form-control mono"
+                        type="text"
+                        id="leave-emp-id"
+                        name="employee_id"
+                        placeholder="e.g., EMP-2026-001"
+                        pattern="EMP-[0-9]{4}-[0-9]{3,4}"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-field">
+                      <label class="form-label" for="leave-type">
+                        Leave Category <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <select class="form-control" id="leave-type" name="leave_type" required>
+                        <option value="">Select leave type</option>
+                        <option value="earned">Earned / Privilege Leave</option>
+                        <option value="casual">Casual Leave</option>
+                        <option value="sick">Sick / Medical Leave</option>
+                        <option value="unpaid">Loss of Pay (Unpaid)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label class="form-label" for="leave-start">
+                        Start Date <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <input class="form-control" type="date" id="leave-start" name="start_date" required />
+                    </div>
+
+                    <div class="form-field">
+                      <label class="form-label" for="leave-end">
+                        End Date <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <input class="form-control" type="date" id="leave-end" name="end_date" required />
+                    </div>
+
+                    <div class="form-field form-field--full">
+                      <label class="form-label" for="leave-reason">
+                        Reason for Leave <span class="required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <textarea
+                        class="form-control"
+                        id="leave-reason"
+                        name="reason"
+                        placeholder="e.g., Planned family visit out of town; project handover completed."
+                        minlength="10"
+                        maxlength="250"
+                        required
+                      ></textarea>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="form-actions" id="leave-form-footer">
+                  <button type="reset" class="btn btn-secondary">Reset</button>
+                  <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>© 2026 WorkSphere Technologies Pvt. Ltd. · Pure HTML5 &amp; CSS3 UI</span>
+          <nav class="footer-links" aria-label="Footer links">
+            <a href="index.html">Overview</a>
+            <a href="employees.html">Directory</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="payroll.html">Payroll</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

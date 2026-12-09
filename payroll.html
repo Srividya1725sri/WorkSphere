@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payroll — WorkSphere</title>
+    <meta
+      name="description"
+      content="WorkSphere Payroll dashboard showing monthly INR salary metrics, allowances, deductions, net salaries, and printable payslip links."
+    />
+    <meta property="og:title" content="Payroll — WorkSphere" />
+    <meta
+      property="og:description"
+      content="WorkSphere Payroll dashboard showing monthly INR salary metrics, allowances, deductions, net salaries, and printable payslip links."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Toggle sidebar navigation"
+      />
+      <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
+
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <circle cx="17.5" cy="17.5" r="3.5" />
+              </svg>
+            </span>
+            <span>WorkSphere</span>
+          </a>
+          <label for="nav-toggle" class="sidebar-close" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </label>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="nav-group-label">Workspace</span>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="employees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Employees</span>
+          </a>
+          <a href="departments.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <path d="M9 22v-4h6v4" />
+              <path d="M8 6h.01" /><path d="M16 6h.01" /><path d="M12 6h.01" />
+              <path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M16 10h.01" />
+              <path d="M16 14h.01" /><path d="M8 10h.01" /><path d="M8 14h.01" />
+            </svg>
+            <span>Departments</span>
+          </a>
+
+          <span class="nav-group-label">Operations</span>
+          <a href="attendance.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="m9 16 2 2 4-4" />
+            </svg>
+            <span>Attendance</span>
+          </a>
+          <a href="leave.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4" /><path d="M16 2v4" />
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M3 10h18" /><path d="M8 14h8" /><path d="M8 18h5" />
+            </svg>
+            <span>Leave Management</span>
+          </a>
+          <a href="payroll.html" class="nav-link is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+              <path d="M6 15h4" />
+            </svg>
+            <span>Payroll</span>
+          </a>
+
+          <span class="nav-group-label">Administration</span>
+          <a href="settings.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="settings.html" class="admin-card">
+            <span class="avatar">
+              <img src="assets/images/admin-ananya.jpg" alt="Ananya Deshmukh" referrerpolicy="no-referrer" />
+            </span>
+            <span class="admin-meta">
+              <span class="admin-name">Ananya Deshmukh</span>
+              <span class="admin-role">VP, Human Resources</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <label for="nav-toggle" class="menu-toggle" aria-label="Open navigation menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </label>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Overview</a>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Payroll</span>
+            </nav>
+          </div>
+          <div class="topbar-actions">
+            <a href="payslip.html" class="btn btn-primary">Sample Printable Payslip</a>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Payroll Overview</h1>
+              <p class="page-subtitle">
+                Pay Cycle: November 2026 · Disbursed 01 Dec 2026 · All amounts in Indian Rupees (INR)
+              </p>
+            </div>
+            <div class="page-meta-line">
+              <span>Currency: ₹ INR</span>
+              <span aria-hidden="true">·</span>
+              <span>Static Demonstration Data</span>
+            </div>
+          </div>
+
+          <!-- INR Payroll Summary Cards -->
+          <section class="kpi-grid" aria-label="Payroll summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Monthly Payroll</span>
+              <span class="kpi-value kpi-value--mono">₹1,84,60,000</span>
+              <span class="kpi-foot"><span class="kpi-trend-up">+2.4%</span> vs. October 2026</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Average Employee Salary</span>
+              <span class="kpi-value kpi-value--mono">₹74,435</span>
+              <span class="kpi-foot">Gross monthly across 248 staff</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Processed Payments</span>
+              <span class="kpi-value">242</span>
+              <span class="kpi-foot"><span class="kpi-trend-up">97.6%</span> transferred via NEFT</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Pending Payments</span>
+              <span class="kpi-value">6</span>
+              <span class="kpi-foot"><span class="kpi-trend-warn">Bank KYC</span> verification open</span>
+            </article>
+          </section>
+
+          <!-- Employee Salary Table -->
+          <section class="card" aria-label="Employee salary register">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Employee Salary Register — November 2026</h2>
+                <p class="card-subtitle">Net Salary = Basic Salary + Allowances − Deductions (PF, PT, TDS)</p>
+              </div>
+              <a href="payslip.html" class="inline-link">Open printable payslip →</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Employee</th>
+                    <th scope="col">Department</th>
+                    <th scope="col" class="text-right">Basic Salary</th>
+                    <th scope="col" class="text-right">Allowances</th>
+                    <th scope="col" class="text-right">Deductions</th>
+                    <th scope="col" class="text-right">Net Salary</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-right">Payslip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/priya-sharma.jpg" alt="Priya Sharma" referrerpolicy="no-referrer" />
+                        </span>
+                        <div>
+                          <span class="person-name">Priya Sharma</span>
+                          <span class="person-sub mono">EMP-2026-001</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Information Technology</td>
+                    <td class="mono text-right nowrap">₹65,000</td>
+                    <td class="mono text-right nowrap">₹53,000</td>
+                    <td class="mono text-right nowrap">₹21,500</td>
+                    <td class="mono text-right nowrap"><strong>₹96,500</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/arjun-mehta.jpg" alt="Arjun Mehta" referrerpolicy="no-referrer" />
+                        </span>
+                        <div>
+                          <span class="person-name">Arjun Mehta</span>
+                          <span class="person-sub mono">EMP-2026-014</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Research &amp; Development</td>
+                    <td class="mono text-right nowrap">₹60,000</td>
+                    <td class="mono text-right nowrap">₹42,000</td>
+                    <td class="mono text-right nowrap">₹17,400</td>
+                    <td class="mono text-right nowrap"><strong>₹84,600</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/kavita-nair.jpg" alt="Kavita Nair" referrerpolicy="no-referrer" />
+                        </span>
+                        <div>
+                          <span class="person-name">Kavita Nair</span>
+                          <span class="person-sub mono">EMP-2026-022</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Finance</td>
+                    <td class="mono text-right nowrap">₹72,000</td>
+                    <td class="mono text-right nowrap">₹48,000</td>
+                    <td class="mono text-right nowrap">₹23,800</td>
+                    <td class="mono text-right nowrap"><strong>₹96,200</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/rohan-kulkarni.jpg" alt="Rohan Kulkarni" referrerpolicy="no-referrer" />
+                        </span>
+                        <div>
+                          <span class="person-name">Rohan Kulkarni</span>
+                          <span class="person-sub mono">EMP-2026-039</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Information Technology</td>
+                    <td class="mono text-right nowrap">₹52,000</td>
+                    <td class="mono text-right nowrap">₹34,000</td>
+                    <td class="mono text-right nowrap">₹13,200</td>
+                    <td class="mono text-right nowrap"><strong>₹72,800</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm">
+                          <img src="assets/images/sneha-iyer.jpg" alt="Sneha Iyer" referrerpolicy="no-referrer" />
+                        </span>
+                        <div>
+                          <span class="person-name">Sneha Iyer</span>
+                          <span class="person-sub mono">EMP-2026-041</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Human Resources</td>
+                    <td class="mono text-right nowrap">₹48,000</td>
+                    <td class="mono text-right nowrap">₹30,000</td>
+                    <td class="mono text-right nowrap">₹11,100</td>
+                    <td class="mono text-right nowrap"><strong>₹66,900</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--navy">NJ</span>
+                        <div>
+                          <span class="person-name">Nikhil Joshi</span>
+                          <span class="person-sub mono">EMP-2026-048</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Sales</td>
+                    <td class="mono text-right nowrap">₹45,000</td>
+                    <td class="mono text-right nowrap">₹25,000</td>
+                    <td class="mono text-right nowrap">₹9,400</td>
+                    <td class="mono text-right nowrap"><strong>₹60,600</strong></td>
+                    <td><span class="status status--pending">Pending</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--blue">AG</span>
+                        <div>
+                          <span class="person-name">Aditi Gupta</span>
+                          <span class="person-sub mono">EMP-2026-082</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Marketing</td>
+                    <td class="mono text-right nowrap">₹42,000</td>
+                    <td class="mono text-right nowrap">₹24,000</td>
+                    <td class="mono text-right nowrap">₹8,500</td>
+                    <td class="mono text-right nowrap"><strong>₹57,500</strong></td>
+                    <td><span class="status status--paid">Paid</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="person-cell">
+                        <span class="avatar avatar-sm avatar--indigo">VR</span>
+                        <div>
+                          <span class="person-name">Vikram Rao</span>
+                          <span class="person-sub mono">EMP-2026-074</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Finance</td>
+                    <td class="mono text-right nowrap">₹50,000</td>
+                    <td class="mono text-right nowrap">₹28,000</td>
+                    <td class="mono text-right nowrap">₹10,800</td>
+                    <td class="mono text-right nowrap"><strong>₹67,200</strong></td>
+                    <td><span class="status status--pending">Pending</span></td>
+                    <td class="text-right"><a href="payslip.html" class="inline-link">View Slip</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer">
+              <span>Sample figures are static demonstration data. Automated salary calculations require a backend or JavaScript.</span>
+              <a href="payslip.html" class="inline-link">Print sample slip (Ctrl/Cmd + P)</a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>© 2026 WorkSphere Technologies Pvt. Ltd. · Pure HTML5 &amp; CSS3 UI</span>
+          <nav class="footer-links" aria-label="Footer links">
+            <a href="index.html">Overview</a>
+            <a href="employees.html">Directory</a>
+            <a href="payslip.html">Payslip</a>
+            <a href="settings.html">Settings</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
